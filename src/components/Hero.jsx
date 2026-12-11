@@ -19,6 +19,18 @@ export default function Hero() {
   const tiltRef = useRef(null);
   const stageRef = useRef(null);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || isHovered) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setIsFlipped((prev) => !prev);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isHovered]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -134,6 +146,8 @@ export default function Hero() {
                 ref={tiltRef}
                 className="hero__portrait-tilt"
                 onClick={() => setIsFlipped((prev) => !prev)}
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
               >
                 <div
                   className="hero__portrait-flipper"
