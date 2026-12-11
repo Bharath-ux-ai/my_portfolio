@@ -187,7 +187,7 @@ export default function Hero() {
                         <p className="hero__card-title">Full Stack Developer</p>
                         <p className="hero__card-bio">
                           Building modern web experiences by combining thoughtful design, React
-                          frontend engineering, and growing full-stack capabilities.
+                          frontend engineering, and full-stack development.
                         </p>
                       </div>
 
@@ -201,7 +201,7 @@ export default function Hero() {
                           <dd>React · JavaScript · CSS3</dd>
                         </div>
                         <div>
-                          <dt>Learning</dt>
+                          <dt>Backend &amp; DB</dt>
                           <dd>Node.js · REST APIs · MySQL</dd>
                         </div>
                       </dl>

@@ -16,8 +16,8 @@ export default function Skills() {
         <span className="section-label reveal">02 / TECHNOLOGIES</span>
         <SplitText as="h2" className="section-title" text="Tools behind the experience." />
         <p className="skills-intro reveal" style={{ '--stagger': 2 }}>
-          Core technologies I actively build with today alongside backend and database foundations I
-          am currently expanding.
+          Technologies, backend foundations, databases, and workflow tools behind the digital
+          experiences I build.
         </p>
 
         <div className="skills-grid">
