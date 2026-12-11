@@ -30,7 +30,7 @@ export default function Contact() {
           style={{ '--stagger': 3 }}
           href="mailto:bharathsundaramani@gmail.com"
         >
-          <span>Say hello</span>
+          <span>Say Hello</span>
           <ArrowUpRight aria-hidden="true" />
         </a>
 

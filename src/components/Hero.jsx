@@ -134,14 +134,17 @@ export default function Hero() {
                   <div className="hero__portrait-face hero__portrait-face--front">
                     <div className="hero__portrait-ring" aria-hidden="true" />
                     <div className="hero__portrait-inner">
-                      <img
-                        className="hero__portrait-img"
-                        src="/images/bharath-profile.png"
-                        alt="Full studio portrait of Bharath Sundaramani wearing a black formal suit and white shirt"
-                        width="768"
-                        height="1024"
-                        fetchPriority="high"
-                      />
+                      <picture>
+                        <source srcSet="/images/bharath-profile.webp" type="image/webp" />
+                        <img
+                          className="hero__portrait-img"
+                          src="/images/bharath-profile.png"
+                          alt="Full studio portrait of Bharath Sundaramani wearing a black formal suit and white shirt"
+                          width="768"
+                          height="1024"
+                          fetchPriority="high"
+                        />
+                      </picture>
                       <span className="hero__portrait-spotlight" aria-hidden="true" />
                       <span className="hero__portrait-sheen" aria-hidden="true" />
                     </div>

@@ -21,7 +21,7 @@ export default function Experience() {
             <p className="timeline__desc">
               Worked on client website development projects, including e-commerce websites and
               industrial business websites. Gained practical experience in frontend development,
-              responsive design, and website delivery.
+              responsive design, client requirements, and website delivery.
             </p>
           </article>
         </div>

@@ -1,16 +1,16 @@
 :root {
   color-scheme: dark;
   --bg: #080808;
-  --bg-secondary: #111111;
-  --bg-glass: rgba(10, 10, 10, 0.72);
-  --surface: rgba(255, 255, 255, 0.03);
+  --bg-secondary: #101012;
+  --bg-glass: rgba(10, 10, 12, 0.78);
+  --surface: rgba(255, 255, 255, 0.025);
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
   --accent: #a100ff;
   --accent-soft: #c26bff;
-  --accent-glow: rgba(161, 0, 255, 0.24);
-  --border: rgba(255, 255, 255, 0.1);
+  --accent-glow: rgba(161, 0, 255, 0.16);
+  --border: rgba(255, 255, 255, 0.09);
   --border-hover: rgba(255, 255, 255, 0.22);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -39,7 +39,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -71,7 +71,7 @@ img {
 }
 
 ::selection {
-  background-color: rgba(161, 0, 255, 0.38);
+  background-color: rgba(161, 0, 255, 0.32);
   color: #ffffff;
 }
 
@@ -95,13 +95,13 @@ img {
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, 56px);
 }
 
 .section {
-  padding: clamp(84px, 11vw, 152px) 0;
+  padding: clamp(84px, 10.5vw, 148px) 0;
   border-top: 1px solid var(--border);
   position: relative;
 }
@@ -111,9 +111,9 @@ img {
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-secondary);
   margin-bottom: 24px;
@@ -125,7 +125,6 @@ img {
   height: 6px;
   border-radius: 50%;
   background-color: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
 }
 
 .section-title {
@@ -157,8 +156,7 @@ img {
     background-color 0.35s var(--ease-expo),
     color 0.35s var(--ease-expo),
     border-color 0.35s var(--ease-expo),
-    transform 0.35s var(--ease-expo),
-    box-shadow 0.35s var(--ease-expo);
+    transform 0.35s var(--ease-expo);
   white-space: nowrap;
 }
 
@@ -183,16 +181,15 @@ img {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-  box-shadow: 0 10px 30px rgba(161, 0, 255, 0.35);
 }
 
 .btn-ghost {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: transparent;
   color: var(--text-primary);
 }
 
 .btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.06);
   border-color: var(--border-hover);
 }
 

@@ -1,16 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import SplitText from './SplitText';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const closeButtonRef = useRef(null);
+  const lastFocusedRef = useRef(null);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
 
+    lastFocusedRef.current = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 20);
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -20,8 +27,12 @@ export default function Projects() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (lastFocusedRef.current && typeof lastFocusedRef.current.focus === 'function') {
+        lastFocusedRef.current.focus();
+      }
     };
   }, [selectedProject]);
 
@@ -38,14 +49,18 @@ export default function Projects() {
               className={`project-card ${index % 2 === 1 ? 'project-card--reverse' : ''}`}
             >
               <div className="project-card__media reveal-clip">
-                <img
-                  className="project-card__img"
-                  src={project.image}
-                  alt={project.imageAlt}
-                  width="1024"
-                  height="488"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet={project.imageWebp} type="image/webp" />
+                  <img
+                    className="project-card__img"
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width="1024"
+                    height="488"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
 
               <div className="project-card__content reveal" style={{ '--stagger': 1 }}>
@@ -72,23 +87,21 @@ export default function Projects() {
                 </div>
 
                 <div className="project-card__actions">
-                  {project.liveUrl && (
-                    <a
-                      className="project-card__cta project-card__cta--primary"
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>Visit Live Site</span>
-                      <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  )}
+                  <a
+                    className="project-card__cta project-card__cta--primary"
+                    href={project.liveUrl || '#home'}
+                    target={project.liveUrl ? '_blank' : undefined}
+                    rel={project.liveUrl ? 'noopener noreferrer' : undefined}
+                  >
+                    <span>Visit Live Site</span>
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
                   <button
                     type="button"
                     className="project-card__cta"
                     onClick={() => setSelectedProject(project)}
                   >
-                    <span>{project.liveUrl ? 'Project Details' : 'View Project'}</span>
+                    <span>Project Details</span>
                     <ArrowUpRight aria-hidden="true" />
                   </button>
                 </div>
@@ -129,6 +142,7 @@ export default function Projects() {
               </div>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="project-modal__close"
                 aria-label="Close project preview"
@@ -139,12 +153,15 @@ export default function Projects() {
             </div>
 
             <div className="project-modal__image-wrap">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.imageAlt}
-                width="1024"
-                height="488"
-              />
+              <picture>
+                <source srcSet={selectedProject.imageWebp} type="image/webp" />
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.imageAlt}
+                  width="1024"
+                  height="488"
+                />
+              </picture>
             </div>
 
             <p className="project-card__desc">{selectedProject.description}</p>

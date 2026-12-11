@@ -86,13 +86,14 @@ export default function Navbar() {
 
           <div className="navbar__right">
             <nav className="navbar__links" aria-label="Primary Navigation">
-              {NAV_ITEMS.map((item) => (
+              {NAV_ITEMS.map((item, index) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   ref={(el) => {
                     linkRefs.current[item.id] = el;
                   }}
+                  style={{ '--nav-index': index }}
                   className={`navbar__link ${activeId === item.id ? 'is-active' : ''}`}
                   aria-current={activeId === item.id ? 'page' : undefined}
                 >

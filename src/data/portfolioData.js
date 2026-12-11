@@ -52,6 +52,7 @@ export const PROJECTS = [
     description:
       'Global interior sourcing and furniture procurement platform showcasing end-to-end design, manufacturing, inspection, and delivery across India.',
     image: '/images/project-arvana.jpg',
+    imageWebp: '/images/project-arvana.webp',
     imageAlt: 'Live screenshot of Arvana Sourcing global interior procurement website',
     liveUrl: 'https://arvana-sourcing.vercel.app/',
     tags: ['React', 'Responsive Design', 'Procurement UI', 'Vercel'],
@@ -70,6 +71,7 @@ export const PROJECTS = [
     description:
       'A luxury dark-themed tattoo studio and YouTube creator identity built around bespoke tattooing, realistic portraiture, black & grey mastery, and story-driven ink culture.',
     image: '/images/project-h2o.jpg',
+    imageWebp: '/images/project-h2o.webp',
     imageAlt: 'Live screenshot of H2O Tattoo Studio & Vlogs website',
     liveUrl: 'https://tattoo-henna-eta.vercel.app/',
     tags: ['Dark UI', 'Studio Showcase', 'Responsive Layout', 'Vercel'],
@@ -88,6 +90,7 @@ export const PROJECTS = [
     description:
       'Handcrafted Onam hampers and celebration gifting experience from Kerala, designed with warm traditional aesthetics and curated festive presentation.',
     image: '/images/project-pothi.jpg',
+    imageWebp: '/images/project-pothi.webp',
     imageAlt: 'Live screenshot of Pothi handcrafted Onam hampers website',
     liveUrl: 'https://pothi.vercel.app/',
     tags: ['E-Commerce UI', 'Festive Branding', 'Responsive Web', 'Vercel'],
@@ -106,10 +109,11 @@ export const PROJECTS = [
     description:
       'A custom personal portfolio showcasing professional identity, technical skills, and selected work.',
     image: '/images/project-portfolio.jpg',
+    imageWebp: '/images/project-portfolio.webp',
     imageAlt: 'Live screenshot of Bharath Sundaramani personal developer portfolio',
     tags: ['React', 'JavaScript', 'CSS Animations', 'Vite'],
     highlights: [
-      'Apple-inspired dark aesthetic with bespoke studio portrait presentation',
+      'Editorial dark aesthetic with bespoke studio portrait presentation',
       'Motion choreography powered by CSS transitions and Intersection Observer',
       'Reusable component architecture built for speed and accessibility',
     ],

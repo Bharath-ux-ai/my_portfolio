@@ -59,10 +59,21 @@
   z-index: 1;
   padding: 8px 12px;
   font-size: 13.5px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--text-secondary);
-  transition: color 0.25s ease;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    color 0.25s ease,
+    opacity 0.65s var(--ease-expo),
+    transform 0.65s var(--ease-expo);
+  transition-delay: calc(var(--nav-index, 0) * 45ms + 240ms);
   white-space: nowrap;
+}
+
+body.is-ready .navbar__link {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .navbar__link:hover,
@@ -88,6 +99,19 @@
   margin-left: 12px;
   padding: 9px 18px;
   font-size: 13.5px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    background-color 0.35s var(--ease-expo),
+    color 0.35s var(--ease-expo),
+    border-color 0.35s var(--ease-expo),
+    opacity 0.65s var(--ease-expo) 0.56s,
+    transform 0.65s var(--ease-expo) 0.56s;
+}
+
+body.is-ready .navbar__cta {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Mobile Hamburger */
@@ -222,5 +246,13 @@
 
   .navbar__burger {
     display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__link,
+  .navbar__cta {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -17,21 +17,16 @@ export default function About() {
             />
             <p className="about-supporting reveal" style={{ '--stagger': 2 }}>
               I build modern digital experiences by combining thoughtful design, frontend
-              development, and backend technologies.
+              development, and growing full-stack capabilities.
             </p>
           </div>
 
           <div className="about-body">
             <p className="reveal" style={{ '--stagger': 2 }}>
-              I enjoy transforming ideas into digital experiences through thoughtful design and
-              development.
+              My journey includes developing websites for different business requirements, exploring
+              modern frontend technologies, and continuously strengthening my development skills.
             </p>
             <p className="reveal" style={{ '--stagger': 3 }}>
-              My journey includes building websites for different business needs, experimenting with
-              modern frontend technologies, and continuously improving my full-stack development
-              skills.
-            </p>
-            <p className="reveal" style={{ '--stagger': 4 }}>
               I&apos;m passionate about learning, solving problems, and building practical digital
               products.
             </p>
