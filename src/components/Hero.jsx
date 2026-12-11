@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, RotateCw } from 'lucide-react';
 import SplitText from './SplitText';
 
 const HEADING_LINES = [
@@ -18,6 +18,7 @@ const HEADING_LINES = [
 export default function Hero() {
   const tiltRef = useRef(null);
   const stageRef = useRef(null);
+  const [isFlipped, setIsFlipped] = useState(false);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -129,8 +130,15 @@ export default function Hero() {
             <div className="hero__portrait-float">
               <div className="hero__portrait-aura" aria-hidden="true" />
 
-              <div ref={tiltRef} className="hero__portrait-tilt">
-                <div className="hero__portrait-flipper">
+              <div
+                ref={tiltRef}
+                className="hero__portrait-tilt"
+                onClick={() => setIsFlipped((prev) => !prev)}
+              >
+                <div
+                  className="hero__portrait-flipper"
+                  style={{ '--flip-deg': isFlipped ? '180deg' : '0deg' }}
+                >
                   <div className="hero__portrait-face hero__portrait-face--front">
                     <div className="hero__portrait-ring" aria-hidden="true" />
                     <div className="hero__portrait-inner">
@@ -149,6 +157,57 @@ export default function Hero() {
                       <span className="hero__portrait-sheen" aria-hidden="true" />
                     </div>
                   </div>
+
+                  <div className="hero__portrait-face hero__portrait-face--back">
+                    <div className="hero__portrait-ring" aria-hidden="true" />
+                    <div className="hero__portrait-inner hero__card-back">
+                      <div className="hero__card-back-top">
+                        <span className="hero__card-brand">
+                          BHARATH<span>.</span>
+                        </span>
+                      </div>
+
+                      <div className="hero__card-back-main">
+                        <span className="hero__card-label">DEVELOPER PROFILE</span>
+                        <h2 className="hero__card-name">Bharath Sundaramani</h2>
+                        <p className="hero__card-title">Full Stack Developer</p>
+                        <p className="hero__card-bio">
+                          Building modern web experiences by combining thoughtful design, React
+                          frontend engineering, and growing full-stack capabilities.
+                        </p>
+                      </div>
+
+                      <dl className="hero__card-specs">
+                        <div>
+                          <dt>Based In</dt>
+                          <dd>Coimbatore, India</dd>
+                        </div>
+                        <div>
+                          <dt>Core Stack</dt>
+                          <dd>React · JavaScript · CSS3</dd>
+                        </div>
+                        <div>
+                          <dt>Learning</dt>
+                          <dd>Node.js · REST APIs · MySQL</dd>
+                        </div>
+                      </dl>
+
+                      <div className="hero__card-back-foot">
+                        <a
+                          className="btn btn-primary hero__card-cta"
+                          href="#contact"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          Let&apos;s Talk
+                          <ArrowUpRight aria-hidden="true" />
+                        </a>
+                        <span className="hero__card-hint">
+                          <RotateCw size={13} aria-hidden="true" />
+                          Flip back
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -157,7 +216,15 @@ export default function Hero() {
 
             <div className="hero__portrait-caption fade-up" style={{ '--delay': '1.25s' }}>
               <span>Bharath Sundaramani</span>
-              <span className="hero__portrait-role">Full Stack Developer</span>
+              <button
+                type="button"
+                className="hero__portrait-flip-btn"
+                onClick={() => setIsFlipped((prev) => !prev)}
+                aria-label={isFlipped ? 'Flip to portrait photo' : 'Flip to profile card'}
+              >
+                <RotateCw size={12} aria-hidden="true" />
+                <span>{isFlipped ? 'View Photo' : 'Tap to Flip'}</span>
+              </button>
             </div>
           </div>
         </div>

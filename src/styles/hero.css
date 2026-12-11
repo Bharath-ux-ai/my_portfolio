@@ -199,6 +199,7 @@ body.is-ready .hero__portrait-aura {
   z-index: 1;
   width: 100%;
   aspect-ratio: 3 / 4;
+  cursor: pointer;
   transform-style: preserve-3d;
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0)
     rotateX(var(--rx, 0deg))
@@ -343,10 +344,155 @@ body.is-ready .hero__portrait-sheen {
   color: var(--text-primary);
 }
 
-.hero__portrait-role {
+.hero__portrait-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 107, 255, 0.28);
+  background: rgba(161, 0, 255, 0.08);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero__portrait-flip-btn:hover {
+  background: rgba(161, 0, 255, 0.18);
+  border-color: rgba(194, 107, 255, 0.55);
+  color: #ffffff;
+}
+
+.hero__portrait-flip-btn svg {
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.hero__portrait-flip-btn:hover svg {
+  transform: rotate(90deg);
+}
+
+/* Back Face Developer Profile Card */
+.hero__card-back {
+  padding: clamp(22px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(161, 0, 255, 0.16), transparent 55%),
+    #0d0d11;
+}
+
+.hero__card-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero__card-brand {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.hero__card-brand span {
+  color: var(--accent);
+}
+
+.hero__card-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent-soft);
+  margin-bottom: 8px;
+}
+
+.hero__card-name {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.hero__card-title {
+  font-family: var(--font-display);
+  font-size: 19px;
   font-style: italic;
+  color: var(--accent-soft);
+  margin-top: 4px;
+}
+
+.hero__card-bio {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.hero__card-specs {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero__card-specs > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.hero__card-specs dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__card-specs dd {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  text-align: right;
   font-weight: 500;
+}
+
+.hero__card-back-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero__card-cta {
+  font-family: var(--font-sans);
+  padding: 9px 16px;
+  font-size: 13px;
+}
+
+.hero__card-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 @keyframes borderOrbit {
