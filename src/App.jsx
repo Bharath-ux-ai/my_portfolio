@@ -14,17 +14,27 @@ export default function App() {
   useScrollReveal();
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+    const handleBeforeUnload = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       document.body.classList.add('is-ready');
-      return undefined;
+      return () => window.removeEventListener('beforeunload', handleBeforeUnload);
     }
 
     const timer = window.setTimeout(() => {
       document.body.classList.add('is-ready');
     }, 320);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
   }, []);
 
   return (
