@@ -111,8 +111,7 @@ export default function Projects() {
         </div>
 
         <p className="projects-note reveal">
-          Projects 01–03 link directly to live deployments on Vercel; project 04 is this personal
-          portfolio.
+          All selected projects (01–05) link directly to live deployments on Vercel.
         </p>
       </div>
 
