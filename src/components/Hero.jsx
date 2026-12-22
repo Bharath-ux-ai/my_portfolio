@@ -160,7 +160,7 @@ export default function Hero() {
                         <source srcSet="/images/bharath-profile.webp" type="image/webp" />
                         <img
                           className="hero__portrait-img"
-                          src="/images/bharath-profile.png"
+                          src="/images/bharath-profile.jpg"
                           alt="Full studio portrait of Bharath Sundaramani wearing a black formal suit and white shirt"
                           width="768"
                           height="1024"

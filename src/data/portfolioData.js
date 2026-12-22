@@ -130,6 +130,8 @@ export const PROJECTS = [
     image: '/images/project-coffee.jpg',
     imageWebp: '/images/project-coffee.webp',
     imageAlt: 'Live screenshot of Noiré Coffee website',
+    imageWidth: 1024,
+    imageHeight: 484,
     liveUrl: 'https://coffee-shop-bay-tau.vercel.app/',
     tags: ['Dark Editorial UI', 'Hospitality Web', 'Responsive Layout', 'Vercel'],
     highlights: [
@@ -138,6 +140,28 @@ export const PROJECTS = [
       'Deployed live on Vercel at coffee-shop-bay-tau.vercel.app',
     ],
     note: 'Live project deployed at coffee-shop-bay-tau.vercel.app.',
+  },
+  {
+    id: 'velane-couture',
+    number: '06',
+    category: 'Live Luxury Couture Boutique',
+    title: 'VÉLANE — Couture House',
+    description:
+      'High-fashion luxury couture storefront featuring dramatic editorial typography, interactive liquid-silk drag motion, curated Men and Women collections, and atelier storytelling.',
+    image: '/images/project-velane.jpg',
+    imageWebp: '/images/project-velane.webp',
+    imageAlt: 'Live screenshot of VÉLANE luxury couture boutique website',
+    imagePosition: 'left top',
+    imageWidth: 1024,
+    imageHeight: 485,
+    liveUrl: 'https://velane-six.vercel.app/',
+    tags: ['Luxury E-Commerce', 'Editorial UI', 'Interactive Motion', 'Vercel'],
+    highlights: [
+      'Dark couture editorial showcase with liquid-silk click-and-drag hero motion',
+      'Curated Collections, Men, Women, and Our Story navigation with boutique bag & wishlist UI',
+      'Deployed live on Vercel at velane-six.vercel.app',
+    ],
+    note: 'Live project deployed at velane-six.vercel.app.',
   },
 ];
 

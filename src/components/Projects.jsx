@@ -3,6 +3,67 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import SplitText from './SplitText';
 
+/**
+ * Renders a project preview image with eager loading, WebP->JPEG fallback,
+ * a single network retry, and an accessible fallback state if offline.
+ */
+function ProjectImage({ project, className = '' }) {
+  const imgRef = useRef(null);
+  const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setAttempt(0);
+    setLoaded(false);
+  }, [project.id]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [attempt, project.id]);
+
+  const handleError = () => {
+    setLoaded(false);
+    setAttempt((prev) => Math.min(prev + 1, 3));
+  };
+
+  if (attempt >= 3) {
+    return (
+      <div className="project-media__fallback" role="img" aria-label={project.imageAlt}>
+        <span className="project-media__fallback-num">{project.number}</span>
+        <span className="project-media__fallback-title">{project.title}</span>
+        <span className="project-media__fallback-cat">{project.category}</span>
+      </div>
+    );
+  }
+
+  const src = attempt === 2 ? `${project.image}?retry=1` : project.image;
+  const useWebp = attempt === 0 && Boolean(project.imageWebp);
+
+  return (
+    <>
+      {!loaded && <span className="project-media__skeleton" aria-hidden="true" />}
+      <picture key={attempt}>
+        {useWebp && <source srcSet={project.imageWebp} type="image/webp" />}
+        <img
+          ref={imgRef}
+          className={className}
+          src={src}
+          alt={project.imageAlt}
+          width={project.imageWidth || 1024}
+          height={project.imageHeight || 488}
+          loading="eager"
+          style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+          onLoad={() => setLoaded(true)}
+          onError={handleError}
+        />
+      </picture>
+    </>
+  );
+}
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const closeButtonRef = useRef(null);
@@ -49,18 +110,7 @@ export default function Projects() {
               className={`project-card ${index % 2 === 1 ? 'project-card--reverse' : ''}`}
             >
               <div className="project-card__media reveal-clip">
-                <picture>
-                  <source srcSet={project.imageWebp} type="image/webp" />
-                  <img
-                    className="project-card__img"
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width="1024"
-                    height="488"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <ProjectImage project={project} className="project-card__img" />
               </div>
 
               <div className="project-card__content reveal" style={{ '--stagger': 1 }}>
@@ -111,7 +161,7 @@ export default function Projects() {
         </div>
 
         <p className="projects-note reveal">
-          All selected projects (01–05) link directly to live deployments on Vercel.
+          All selected projects (01–06) link directly to live deployments on Vercel.
         </p>
       </div>
 
@@ -152,15 +202,7 @@ export default function Projects() {
             </div>
 
             <div className="project-modal__image-wrap">
-              <picture>
-                <source srcSet={selectedProject.imageWebp} type="image/webp" />
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.imageAlt}
-                  width="1024"
-                  height="488"
-                />
-              </picture>
+              <ProjectImage key={selectedProject.id} project={selectedProject} />
             </div>
 
             <p className="project-card__desc">{selectedProject.description}</p>
