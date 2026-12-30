@@ -9,6 +9,7 @@ export default function Navbar() {
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0, opacity: 0 });
 
   const linkRefs = useRef({});
+  const progressRef = useRef(null);
 
   const updateIndicator = useCallback((id) => {
     const target = linkRefs.current[id];
@@ -21,13 +22,31 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 28);
+    let rafId = 0;
+    const updateScrollState = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setIsScrolled(y > 28);
+      if (progressRef.current) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
+        progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -129,6 +148,7 @@ export default function Navbar() {
             <span className="navbar__burger-line navbar__burger-line--bottom" />
           </button>
         </div>
+        <span ref={progressRef} className="navbar__progress" aria-hidden="true" />
       </header>
 
       <div

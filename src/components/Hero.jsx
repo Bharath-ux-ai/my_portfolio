@@ -21,6 +21,21 @@ export default function Hero() {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
+  const handleButtonMove = (event) => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    const target = event.currentTarget;
+    const rect = target.getBoundingClientRect();
+    const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+    const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+    target.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+    target.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+  };
+
+  const handleButtonLeave = (event) => {
+    event.currentTarget.style.setProperty('--mag-x', '0px');
+    event.currentTarget.style.setProperty('--mag-y', '0px');
+  };
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || isHovered) return undefined;
@@ -122,11 +137,21 @@ export default function Hero() {
           />
 
           <div className="hero__actions fade-up" style={{ '--delay': '1.22s' }}>
-            <a className="btn btn-primary" href="#projects">
+            <a
+              className="btn btn-primary"
+              href="#projects"
+              onMouseMove={handleButtonMove}
+              onMouseLeave={handleButtonLeave}
+            >
               Explore My Work
               <ArrowUpRight aria-hidden="true" />
             </a>
-            <a className="btn btn-ghost" href="#contact">
+            <a
+              className="btn btn-ghost"
+              href="#contact"
+              onMouseMove={handleButtonMove}
+              onMouseLeave={handleButtonLeave}
+            >
               Let&apos;s Connect
             </a>
           </div>
@@ -198,11 +223,11 @@ export default function Hero() {
                         </div>
                         <div>
                           <dt>Core Stack</dt>
-                          <dd>React · JavaScript · CSS3</dd>
+                          <dd>React.js · TypeScript · CSS3</dd>
                         </div>
                         <div>
                           <dt>Backend &amp; DB</dt>
-                          <dd>Node.js · REST APIs · MySQL</dd>
+                          <dd>Node.js · Supabase · MySQL</dd>
                         </div>
                       </dl>
 

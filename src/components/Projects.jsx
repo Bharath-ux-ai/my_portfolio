@@ -64,6 +64,15 @@ function ProjectImage({ project, className = '' }) {
   );
 }
 
+function getDomainLabel(url) {
+  if (!url) return 'live-preview';
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const closeButtonRef = useRef(null);
@@ -103,14 +112,37 @@ export default function Projects() {
         <span className="section-label reveal">03 / SELECTED WORK</span>
         <SplitText as="h2" className="section-title" text="Things I've built." />
 
+        <nav className="projects-index reveal" style={{ '--stagger': 1 }} aria-label="Jump to project">
+          {PROJECTS.map((project) => (
+            <a key={project.id} className="projects-index__pill" href={`#project-${project.id}`}>
+              <span className="projects-index__num">{project.number}</span>
+              <span>{project.title.split(' — ')[0]}</span>
+            </a>
+          ))}
+        </nav>
+
         <div className="projects-list">
           {PROJECTS.map((project, index) => (
             <article
               key={project.id}
+              id={`project-${project.id}`}
               className={`project-card ${index % 2 === 1 ? 'project-card--reverse' : ''}`}
             >
               <div className="project-card__media reveal-clip">
-                <ProjectImage project={project} className="project-card__img" />
+                <div className="project-browser-bar" aria-hidden="true">
+                  <div className="project-browser-bar__dots">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="project-browser-bar__url">
+                    <span className="project-browser-bar__live" />
+                    <span>{getDomainLabel(project.liveUrl)}</span>
+                  </div>
+                </div>
+                <div className="project-card__viewport">
+                  <ProjectImage project={project} className="project-card__img" />
+                </div>
               </div>
 
               <div className="project-card__content reveal" style={{ '--stagger': 1 }}>
@@ -201,8 +233,21 @@ export default function Projects() {
               </button>
             </div>
 
-            <div className="project-modal__image-wrap">
-              <ProjectImage key={selectedProject.id} project={selectedProject} />
+            <div className="project-modal__frame">
+              <div className="project-browser-bar" aria-hidden="true">
+                <div className="project-browser-bar__dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="project-browser-bar__url">
+                  <span className="project-browser-bar__live" />
+                  <span>{getDomainLabel(selectedProject.liveUrl)}</span>
+                </div>
+              </div>
+              <div className="project-modal__image-wrap">
+                <ProjectImage key={selectedProject.id} project={selectedProject} />
+              </div>
             </div>
 
             <p className="project-card__desc">{selectedProject.description}</p>

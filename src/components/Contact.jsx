@@ -1,6 +1,9 @@
-import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { CONTACT_LINKS } from '../data/portfolioData';
 import SplitText from './SplitText';
+
+const EMAIL_ADDRESS = 'bharathsundaramani@gmail.com';
 
 const ICONS = {
   Mail,
@@ -10,6 +13,35 @@ const ICONS = {
 };
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      } else {
+        const input = document.createElement('input');
+        input.value = EMAIL_ADDRESS;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      setCopied(true);
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
     <section id="contact" className="section">
       <div className="container">
@@ -20,15 +52,25 @@ export default function Contact() {
           staggerMs={75}
           text="Have something worth building?"
         />
-        <p className="contact-copy reveal" style={{ '--stagger': 2 }}>
-          I&apos;m open to freelance opportunities, collaborations, and exciting projects.
-          Let&apos;s turn your ideas into something meaningful.
-        </p>
+        <div className="contact-intro reveal" style={{ '--stagger': 2 }}>
+          <p className="contact-copy">
+            I&apos;m open to freelance opportunities, collaborations, and exciting projects.
+            Let&apos;s turn your ideas into something meaningful.
+          </p>
+          <button
+            type="button"
+            className={`contact-copy-btn ${copied ? 'is-copied' : ''}`}
+            onClick={handleCopyEmail}
+          >
+            {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+            <span>{copied ? 'Email Copied' : `Copy ${EMAIL_ADDRESS}`}</span>
+          </button>
+        </div>
 
         <a
           className="contact-cta-row reveal"
           style={{ '--stagger': 3 }}
-          href="mailto:bharathsundaramani@gmail.com"
+          href={`mailto:${EMAIL_ADDRESS}`}
         >
           <span>Say Hello</span>
           <ArrowUpRight aria-hidden="true" />

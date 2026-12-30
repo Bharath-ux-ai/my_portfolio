@@ -25,6 +25,19 @@
   filter: blur(40px);
   pointer-events: none;
   z-index: 0;
+  animation: heroAmbientDrift 11s ease-in-out infinite;
+}
+
+@keyframes heroAmbientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(1.06);
+    opacity: 1;
+  }
 }
 
 .hero__grid {
@@ -88,6 +101,16 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+@media (hover: hover) {
+  .hero__actions .btn {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  }
+
+  .hero__actions .btn:hover {
+    transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0);
+  }
 }
 
 .hero__availability {

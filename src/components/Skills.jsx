@@ -38,8 +38,12 @@ export default function Skills() {
                 </div>
 
                 <ul className="skill-group__list">
-                  {group.items.map((item) => (
-                    <li key={item} className="skill-group__item">
+                  {group.items.map((item, itemIndex) => (
+                    <li
+                      key={item}
+                      className="skill-group__item"
+                      style={{ '--item-index': itemIndex }}
+                    >
                       {item}
                     </li>
                   ))}

@@ -49,6 +49,13 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+@media (hover: hover) {
+  .about-meta__item:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .about-meta__label {
@@ -85,6 +92,14 @@
 .skill-group {
   padding: 36px 0;
   border-top: 1px solid var(--border);
+  transition:
+    opacity 0.95s var(--ease-expo),
+    transform 0.95s var(--ease-expo),
+    border-color 0.4s ease;
+}
+
+.skill-group:hover {
+  border-top-color: rgba(194, 107, 255, 0.35);
 }
 
 .skill-group__header {
@@ -153,10 +168,19 @@
   letter-spacing: -0.018em;
   line-height: 1.24;
   color: #d4d4d8;
+  opacity: 0;
+  transform: translateY(14px);
   transition:
     color 0.3s ease,
-    transform 0.45s var(--ease-expo);
+    opacity 0.55s var(--ease-expo),
+    transform 0.55s var(--ease-expo);
   cursor: default;
+}
+
+.skill-group.is-visible .skill-group__item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--item-index, 0) * 65ms + 90ms);
 }
 
 .skill-group--learning .skill-group__item {
@@ -168,28 +192,79 @@
   width: 0;
   height: 2px;
   background: var(--accent-soft);
-  transition: width 0.35s var(--ease-expo);
+  box-shadow: 0 0 10px rgba(194, 107, 255, 0);
+  transition:
+    width 0.35s var(--ease-expo),
+    box-shadow 0.35s ease;
 }
 
-.skill-group__item:hover {
-  color: var(--text-primary);
-  transform: translateX(8px);
-}
+@media (hover: hover) {
+  .skill-group__list:hover .skill-group__item {
+    opacity: 0.38;
+    transition-delay: 0ms;
+  }
 
-.skill-group__item:hover::before {
-  width: 18px;
+  .skill-group__list .skill-group__item:hover {
+    opacity: 1;
+    color: var(--text-primary);
+    transform: translateX(10px);
+    transition-delay: 0ms;
+  }
+
+  .skill-group__list .skill-group__item:hover::before {
+    width: 22px;
+    box-shadow: 0 0 10px rgba(194, 107, 255, 0.55);
+  }
 }
 
 /* =====================================================
    03 / PROJECTS — EDITORIAL CASE STUDIES
 ===================================================== */
+.projects-index {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.projects-index__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s var(--ease-expo);
+}
+
+.projects-index__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-soft);
+}
+
+.projects-index__pill:hover {
+  border-color: rgba(194, 107, 255, 0.45);
+  background: rgba(161, 0, 255, 0.08);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
 .projects-list {
-  margin-top: 68px;
+  margin-top: 52px;
   display: grid;
   gap: clamp(56px, 7.5vw, 108px);
 }
 
 .project-card {
+  scroll-margin-top: 96px;
   display: grid;
   grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
   gap: clamp(28px, 5vw, 68px);
@@ -206,10 +281,10 @@
 
 .project-card__media {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 16 / 10;
   border-radius: 18px;
   overflow: hidden;
   background-color: var(--bg-secondary);
@@ -221,7 +296,67 @@
     box-shadow 0.45s var(--ease-expo);
 }
 
-.project-card__media picture {
+.project-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 32px;
+  padding: 0 14px;
+  background-color: #0d0d10;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.project-browser-bar__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-browser-bar__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.project-browser-bar__url {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.project-browser-bar__url span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-browser-bar__live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: #3ddc84;
+  box-shadow: 0 0 8px rgba(61, 220, 132, 0.6);
+}
+
+.project-card__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+}
+
+.project-card__viewport picture {
   position: absolute;
   inset: 0;
   display: block;
@@ -232,7 +367,19 @@
 
 .project-card:hover .project-card__media {
   border-color: rgba(194, 107, 255, 0.45);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(161, 0, 255, 0.08);
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-card__media.is-visible {
+    transform: translateY(-4px);
+  }
+}
+
+.project-card:hover .project-browser-bar__url {
+  color: var(--text-secondary);
 }
 
 .project-card__img {
@@ -433,6 +580,7 @@
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
   padding: clamp(20px, 3.5vw, 36px);
   position: relative;
+  animation: modalCardIn 0.42s var(--ease-expo) forwards;
 }
 
 .project-modal__top {
@@ -460,15 +608,20 @@
   border-color: var(--border-hover);
 }
 
+.project-modal__frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+  margin-bottom: 24px;
+}
+
 .project-modal__image-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
   overflow: hidden;
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border);
-  margin-bottom: 24px;
 }
 
 .project-modal__image-wrap picture {
@@ -529,16 +682,19 @@
 
 .service-row {
   position: relative;
+  border-top: 1px solid var(--border);
+  transition: background 0.4s ease;
+}
+
+.service-row__trigger {
+  width: 100%;
+  text-align: left;
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.1fr) 44px;
   gap: 20px;
   align-items: center;
   padding: 34px 12px;
-  border-top: 1px solid var(--border);
-  transition:
-    padding-left 0.45s var(--ease-expo),
-    background 0.4s ease,
-    border-color 0.4s ease;
+  transition: padding-left 0.45s var(--ease-expo);
 }
 
 .service-row::after {
@@ -555,7 +711,8 @@
   pointer-events: none;
 }
 
-.service-row:hover::after {
+.service-row:hover::after,
+.service-row.is-open::after {
   transform: scaleX(1);
 }
 
@@ -563,9 +720,14 @@
   border-bottom: 1px solid var(--border);
 }
 
-.service-row:hover {
-  padding-left: 24px;
+.service-row:hover,
+.service-row.is-open {
   background: linear-gradient(90deg, rgba(161, 0, 255, 0.06), transparent 70%);
+}
+
+.service-row:hover .service-row__trigger,
+.service-row.is-open .service-row__trigger {
+  padding-left: 24px;
 }
 
 .service-row__num {
@@ -603,6 +765,46 @@
   color: var(--text-primary);
 }
 
+.service-row.is-open .service-row__arrow {
+  transform: rotate(90deg);
+  color: var(--accent-soft);
+}
+
+.service-row__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-expo);
+}
+
+.service-row.is-open .service-row__panel {
+  grid-template-rows: 1fr;
+}
+
+.service-row__panel-inner {
+  overflow: hidden;
+  padding: 0 12px 0 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    padding-bottom 0.45s var(--ease-expo);
+}
+
+.service-row.is-open .service-row__panel-inner {
+  padding-bottom: 28px;
+  opacity: 1;
+}
+
+.service-row__deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* =====================================================
    05 / EXPERIENCE
 ===================================================== */
@@ -621,6 +823,13 @@
   bottom: 0;
   width: 1px;
   background: linear-gradient(to bottom, var(--accent), var(--border));
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.15s var(--ease-expo) 0.12s;
+}
+
+.timeline.is-visible::before {
+  transform: scaleY(1);
 }
 
 .timeline__item {
@@ -636,6 +845,7 @@
   border-radius: 50%;
   background-color: var(--accent);
   box-shadow: 0 0 22px var(--accent);
+  animation: timelinePulse 2.6s infinite;
 }
 
 .timeline__role {
@@ -670,6 +880,13 @@
   max-width: 58ch;
 }
 
+.timeline__tags {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* =====================================================
    06 / CONTACT
 ===================================================== */
@@ -682,12 +899,50 @@
   max-width: 11ch;
 }
 
+.contact-intro {
+  margin: 30px 0 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
 .contact-copy {
   color: var(--text-secondary);
   max-width: 50ch;
   font-size: clamp(16.5px, 1.5vw, 20px);
   line-height: 1.6;
-  margin: 30px 0 44px;
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s var(--ease-expo);
+}
+
+.contact-copy-btn:hover {
+  border-color: rgba(194, 107, 255, 0.45);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.contact-copy-btn.is-copied {
+  border-color: rgba(194, 107, 255, 0.55);
+  background: rgba(161, 0, 255, 0.14);
+  color: var(--accent-soft);
 }
 
 .contact-cta-row {
@@ -884,7 +1139,7 @@
    RESPONSIVE BREAKPOINTS
 ===================================================== */
 @media (max-width: 1024px) {
-  .service-row {
+  .service-row__trigger {
     grid-template-columns: 54px minmax(0, 1fr) 44px;
   }
 
@@ -896,6 +1151,10 @@
   .service-row__arrow {
     grid-column: 3;
     grid-row: 1;
+  }
+
+  .service-row__panel-inner {
+    padding-left: 74px;
   }
 
   .contact-channels {
@@ -918,6 +1177,10 @@
 }
 
 @media (max-width: 520px) {
+  .service-row__panel-inner {
+    padding-left: 12px;
+  }
+
   .contact-channels {
     grid-template-columns: 1fr;
   }

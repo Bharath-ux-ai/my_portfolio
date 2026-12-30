@@ -18,6 +18,21 @@
   border-bottom-color: var(--border);
 }
 
+.navbar__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  box-shadow: 0 0 12px rgba(161, 0, 255, 0.65);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+
 .navbar__inner {
   display: flex;
   align-items: center;
